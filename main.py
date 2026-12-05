@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+﻿"""Write the One-Pan Perfect Omelette recipe to the entry file."""
+
+from pathlib import Path
 
 
 ENTRY_TEXT = """One-Pan Perfect Omelette
@@ -10,11 +12,23 @@ Serves 1. 3 eggs, 1 tbsp butter, 2 tbsp milk, pinch of salt, 30g grated cheese, 
 Variations: Mushroom & Swiss — add 50g sliced mushrooms, cook 2 minutes before the eggs. Smoked salmon & dill — swap cheese for 40g salmon, add dill at the end.
 Tips: 1) Don't overbeat — streaks of white make it fluffy. 2) Take it off the heat while still glossy; it finishes on the plate. 3) Always preheat the pan — cold butter sticks."""
 OUTPUT_PATH = Path("/output/entry.txt")
+EXPECTED_LENGTH = 775
 
 
-def main():
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY_TEXT, encoding="utf-8", newline="\n")
+# Overwrite the file without appending a trailing newline.
+def write_entry(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+
+
+def main() -> None:
+    entry_length = len(ENTRY_TEXT)
+    if entry_length != EXPECTED_LENGTH:
+        raise ValueError(
+            f"Expected {EXPECTED_LENGTH} characters in the entry, got {entry_length}."
+        )
+
+    write_entry(OUTPUT_PATH, ENTRY_TEXT)
 
 
 if __name__ == "__main__":
